@@ -1,0 +1,14 @@
+All rights reserved.
+
+Copyright (c) 2026 Fin Nguyen
+
+Except for third-party material with separate terms, the source code and
+original content in this repository are provided without a license to copy,
+modify, distribute, or sublicense. A separate written grant from the copyright
+holder is required for those rights.
+
+Wikipedia page snapshots and media under `Resources/web/content/` are excluded
+from this notice. They have separate licenses and attribution in
+`WIKIPEDIA_CONTENT_LICENSE.md` and
+`Resources/web/content/WIKIMEDIA_MEDIA_ATTRIBUTION.md`. The bundled MediaWiki
+Vector night stylesheet has its own license notice in `THIRD_PARTY_NOTICES.md`.

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Web Crawler</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="config.js"></script>
+<script defer src="content/documents.js"></script>
+<script defer src="content/wikipedia.js"></script>
+<script defer src="content/wikipedia-pages.js"></script>
+<script defer src="engine/ik.js"></script>
+<script defer src="engine/spider.js"></script>
+<script defer src="engine/scene.js"></script>
+<script defer src="engine/renderer.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<main id="document" aria-label="Technical documents"></main>
+<canvas id="spiders" aria-hidden="true"></canvas>
+<div id="fragments" aria-hidden="true"></div>
+<pre id="debug" hidden></pre>
+</body>
+</html>
