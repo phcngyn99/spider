@@ -1,0 +1,35 @@
+# Motion direction for the next Web Crawler build
+
+Success at normal playback size: a viewer can see where the spider is going, identify the word it pulls, and follow a fleck of color from a picture to a joint. Implement in that order. The installed saver, browser preview and windowed WKWebView harness share the procedural design.
+
+## Reference frames and current behavior
+
+Use paths relative to the project root. Start with dist/final-text-1.png for the large source highlight and dist/final-egg-2.png for the adult/hatchling pose with feet pointing together. Inspect dist/imgfx-probe-grip-1.png at normal size, then dist/imgfx-strand-zoom.png to locate the small sampling mark. Use docs/design/spider-refinement/references/balanced-spider.png for anatomy and the walking and extraction storyboards in that folder for timing intent. Existing artwork, dimensions and actual offline articles are the visual baseline. Read HANDOFF.md and RESULTS.md in this design folder for prior evidence (HANDOFF.md is at project root).
+
+## 1. Leg roles and weight transfer
+
+Trace geometry, reach, gait, plant and the attachment branch of move in Resources/web/engine/spider.js. Socket 0 already reaches during inspection, but the final attachment can select any nearest leg. Normal steps and rescue steps use different paths. Look at both when diagnosing clustering. Include a moving page in reproduction: scroll shifts planted feet relative to the body, and multiple rescue steps can start together.
+
+Use front legs as feelers; choose one reachable front foot to probe a target. If the target is behind the body, turn and approach before reaching. Keep the middle feet on different sides of the thorax for support and let rear legs trail or brace. Score candidate foot placements by reach, side, socket direction and separation from other feet. If several feet want one text or image target, choose distinct reachable points or a nearby resting point. A broad picture can provide several footholds within its bounds.
+
+Keep planted feet fixed to their document locations until the next step. Turn the thorax first and let the feet follow across successive steps. Use a small render-only weight shift toward planted supports. During ordinary gait keep one alternating group grounded; schedule exceptional recovery so several feet do not all chase the page at once. Keep two-bone IK finite and clamped. Draw contact accents only during meaningful touches, and preserve dark leg casing over light images. Avoid imposing an evenly spaced radial pose every frame: intent should read from the leading foot and rear brace.
+
+## 2. Word pull and scroll choreography
+
+Trace scene.tear, Crawler.effects and the overlay's DOM Range collection, paintMarks, paintFragments, and scroll pacer. A randomly sliced string, a wide range rectangle and an estimated glyph offset can identify different screen locations. Establish one shared selection when contact begins. For the native Wikipedia path, select one complete visible word in a text node, including words in links and inline code. Resolve the exact substring to a DOM Range, reject invisible or wrapped selections with ambiguous geometry, and cache the selected rectangle, text and typography. Invalidate on reflow, target removal or page change. Keep the intrinsic text intact. The generated-document fallback can use its own known glyph layout.
+
+Sequence: forefoot touches the word; scrolling eases to a brief hold; rear legs brace; silk tightens; the exact word lifts from its baseline; silk releases and body settles; scrolling resumes smoothly. Start the fragment at the rendered font size, weight and position. Outline or mask only that word. Keep scale near 1, rotation slight and drift short enough for the eye to connect fragment with source. Avoid covering adjacent lines. When silk is disabled, keep the physical reach and release readable through posture.
+
+Suggested tuning, adjustable after normal-speed review: 100–200 ms to settle scroll, 200–400 ms of tension, a quick release, then fade over roughly one second. Drive timing from elapsed time in the existing scheduler. Hold the pacer itself so it cannot accumulate a backlog and jump on resume. Share one bounded hold across spiders; give the lead priority and allow a cooldown so repeated pulls cannot stall article completion. Release the hold on aborted extraction, page change, resize or stop.
+
+## 3. Color moving along silk
+
+Use scene.sampleImage's existing edge anchor, cached target color, existing cooldown and two-strand cap. Inspect thread.sample in Resources/web/engine/renderer.js. Replace the fixed mark with one bead per active sample. Extend the thread first, send the bead from the sampled edge toward a chosen joint, briefly tint that same joint at arrival, then retract and fade. Evaluate the bead along the drawn strand using elapsed time and current endpoints, including while the spider moves or the article scrolls. A tiny dark casing plus a sampled-color center should read over bright and dark images. For a neutral image keep a restrained fallback accent. Keep grip marks brief and visually distinct from the moving bead. Reuse the existing thread lifespan, cleanup and shared vector path format. No pixel reads during animation.
+
+## Evidence required before marking complete
+
+1. Capture a short normal-speed sequence before and after, at comparable size, seed, pace and article where feasible. Save frame timestamps or a filmstrip if video is unavailable. Include a turn while scrolling and a reach near an image border. Judge silhouette at actual playback size before zooming. Check grounded feet stay in place, knees stay stable, rear legs brace, and hatchlings remain readable.
+2. Capture contact, tension, release and restored text from the same extraction, including one wrapped paragraph or link. Show that selected text, source geometry and fragment match. Show scroll position and elapsed time through hold and resume, with no catch-up jump. Verify a second spider cannot prolong the hold indefinitely and the next article still loads.
+3. Capture one image interaction at departure, mid-strand and arrival, documenting frame time and sampled color. Verify the joint flash is localized and a removed target leaves no lingering bead. Use bright and dark images. Identify accelerated test settings separately from at least one normal-timing observation.
+4. Use seeded engine checks for regressions specific to these changes. Cover variable frame intervals, small preview, resize and stop/restart. Keep overlay geometry queries out of the per-frame loop. Run existing build, relevant probes/regressions and bundle validation, then install the tested build at user level via existing scripts. Keep sessions short. Capture native WKWebView output where available and label windowed host evidence accurately.
+5. Add a dated section to RESULTS.md, update root HANDOFF.md and docs/test-matrix.md with file paths, commands and observed results. Record failures or unverified items. Preserve earlier evidence under its existing filenames. No broad performance rewrite or extra visual effects are part of this pass.

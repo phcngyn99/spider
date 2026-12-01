@@ -1,0 +1,39 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  000000000000000000000001 = {isa = PBXProject; buildConfigurationList = 00000000000000000000000B; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base,); mainGroup = 000000000000000000000003; productRefGroup = 000000000000000000000006; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000002,); };
+  000000000000000000000002 = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000C; buildPhases = (000000000000000000000008, 000000000000000000000009, 00000000000000000000000A,); buildRules = (); dependencies = (); name = WebCrawler; productName = "Web Crawler"; productReference = 000000000000000000000007; productType = "com.apple.product-type.bundle"; };
+  000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000004, 000000000000000000000005, 000000000000000000000006,); sourceTree = "<group>"; };
+  000000000000000000000004 = {isa = PBXGroup; children = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000021, 000000000000000000000022,); path = Sources; sourceTree = "<group>"; };
+  000000000000000000000005 = {isa = PBXGroup; children = (000000000000000000000023, 000000000000000000000024,); path = Resources; sourceTree = "<group>"; };
+  000000000000000000000006 = {isa = PBXGroup; children = (000000000000000000000007,); name = Products; sourceTree = "<group>"; };
+  000000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Web Crawler.saver"; sourceTree = BUILT_PRODUCTS_DIR; };
+  000000000000000000000008 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000028, 000000000000000000000029, 00000000000000000000002A, 00000000000000000000002B, 00000000000000000000002C,); runOnlyForDeploymentPostprocessing = 0; };
+  000000000000000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  00000000000000000000000A = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000002D, 00000000000000000000002E,); runOnlyForDeploymentPostprocessing = 0; };
+  00000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000D, 00000000000000000000000E,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  00000000000000000000000C = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000F, 000000000000000000000010,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  00000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx;}; name = Debug; };
+  00000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx;}; name = Release; };
+  00000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Resources/Info.plist; MACH_O_TYPE = mh_bundle; OTHER_LDFLAGS = ("-framework", AppKit, "-framework", ScreenSaver, "-framework", JavaScriptCore, "-framework", WebKit,); PRODUCT_BUNDLE_IDENTIFIER = local.finnguyen.web-crawler; PRODUCT_MODULE_NAME = WebCrawler; PRODUCT_NAME = "Web Crawler"; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; WRAPPER_EXTENSION = saver;}; name = Debug; };
+  000000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Resources/Info.plist; MACH_O_TYPE = mh_bundle; OTHER_LDFLAGS = ("-framework", AppKit, "-framework", ScreenSaver, "-framework", JavaScriptCore, "-framework", WebKit,); PRODUCT_BUNDLE_IDENTIFIER = local.finnguyen.web-crawler; PRODUCT_MODULE_NAME = WebCrawler; PRODUCT_NAME = "Web Crawler"; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; WRAPPER_EXTENSION = saver;}; name = Release; };
+  00000000000000000000001E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Preferences.swift"; sourceTree = "<group>"; };
+  00000000000000000000001F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConfigurationView.swift"; sourceTree = "<group>"; };
+  000000000000000000000020 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeRenderer.swift"; sourceTree = "<group>"; };
+  000000000000000000000021 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WebRenderer.swift"; sourceTree = "<group>"; };
+  000000000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreenSaverView.swift"; sourceTree = "<group>"; };
+  000000000000000000000023 = {isa = PBXFileReference; lastKnownFileType = folder; path = web; sourceTree = "<group>"; };
+  000000000000000000000024 = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = thumbnail.tiff; sourceTree = "<group>"; };
+  000000000000000000000028 = {isa = PBXBuildFile; fileRef = 00000000000000000000001E; };
+  000000000000000000000029 = {isa = PBXBuildFile; fileRef = 00000000000000000000001F; };
+  00000000000000000000002A = {isa = PBXBuildFile; fileRef = 000000000000000000000020; };
+  00000000000000000000002B = {isa = PBXBuildFile; fileRef = 000000000000000000000021; };
+  00000000000000000000002C = {isa = PBXBuildFile; fileRef = 000000000000000000000022; };
+  00000000000000000000002D = {isa = PBXBuildFile; fileRef = 000000000000000000000023; };
+  00000000000000000000002E = {isa = PBXBuildFile; fileRef = 000000000000000000000024; };
+ };
+ rootObject = 000000000000000000000001;
+}

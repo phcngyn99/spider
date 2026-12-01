@@ -1,0 +1,6 @@
+.DS_Store
+dist/
+
+# Local saved Wikipedia test page; canonical sample snapshots are under Resources/web/content.
+/Dark (TV series) - Wikipedia.html
+/Dark (TV series) - Wikipedia_files/
