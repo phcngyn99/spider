@@ -24,6 +24,25 @@ licenses. See `WIKIPEDIA_CONTENT_LICENSE.md` and
 attribution. Runtime uses local files and makes no Wikipedia or Wikimedia
 requests.
 
+The installer can fetch offline article saves, styles and media into the
+user's Application Support folder. These files are not committed to the source
+repository. Each saved page keeps its Wikipedia source and license notices.
+Downloaded media filenames are rewritten for offline use; this repository does
+not generate per-file attribution records for that user library. A build made
+from it must be audited before redistribution. The current Drive package has
+29 such pages; the generated Wikimedia manifest covers only the 14 source-tree
+snapshots.
+
+## Temporary Node.js installer runtime
+
+When Node.js 18 or later is not already available, `scripts/prepare-wikipedia.sh`
+downloads a temporary macOS Node.js archive from the official
+[Node.js release distribution](https://nodejs.org/download/release/latest/).
+It verifies the archive against that release's SHA-256 manifest and removes the
+temporary runtime after downloading the offline pages. The project does not
+bundle or redistribute Node.js; its distribution includes its own license and
+dependency notices.
+
 ## MediaWiki Vector 2022 night stylesheet
 
 Source: https://en.wikipedia.org/w/load.php?modules=skins.vector.styles&only=styles&skin=vector-2022&theme=night

@@ -1,7 +1,19 @@
 # Web Crawler — Handoff
 
-Updated: 2026-12-01 (egg visibility diagnosis; effective ByHost preference is
-`count = 1`, which blocks egg laying)
+Updated: 2026-12-02 (Drive archive packaged; public release remains blocked on
+signing, notarization, content attribution and license decisions)
+
+## Drive package (2026-12-02)
+
+- Archive: `dist/Web Crawler - Drive Package.zip` (129 MB). It contains the
+  276 MB ad hoc-signed `.saver`, installation instructions, and license notices.
+- Verified archive integrity with `unzip -t`, extracted it, ran bundle
+  validation, and confirmed all 29 pages plus 4,935 local assets match.
+- Package is for trusted local testing. It is not notarized. The extra 29-page
+  local library lacks a complete per-image attribution manifest; project code
+  remains all rights reserved. See `docs/DISTRIBUTION.md` before public sharing.
+- `Screen Saver` install was not verified in this sandbox; it cannot write to
+  `~/Library/Screen Savers/`.
 
 ## Egg visibility diagnosis (2026-12-01)
 

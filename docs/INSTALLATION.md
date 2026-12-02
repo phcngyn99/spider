@@ -1,61 +1,51 @@
 # Install Web Crawler
 
+## Install from the prebuilt Drive ZIP
+
+Download and extract `Web Crawler - Drive Package.zip`. Move
+`Web Crawler.saver` to `~/Library/Screen Savers/`, then select it in
+**System Settings → Screen Saver**. On macOS 26, use
+**Wallpaper → Screen Saver → Custom**.
+
+The current ZIP is ad hoc signed, not notarized, and intended for trusted local
+testing. See [DISTRIBUTION.md](DISTRIBUTION.md) before public sharing.
+
 ## Requirements
 
 - Mac running macOS 14 or later.
-- Apple Command Line Tools. Xcode is not required.
-- Complete offline Wikipedia saves. Each `.html` page must have a matching
-  `_files` folder containing its saved styles and media.
+- Internet access if offline pages need downloading.
 
-## 1. Prepare the offline pages
+## Install in one step
 
-On the old Mac, copy this folder to the same location on the new Mac:
+Clone the repository, enter its folder, then run:
+
+```sh
+./scripts/install.sh
+```
+
+The script checks macOS, CPU architecture, required tools, temporary storage,
+and write access. It prepares offline pages if needed, builds the `.saver`,
+validates it, and installs it. Saved pages and assets go to:
 
 ```text
 ~/Library/Application Support/Web Crawler/Wikipedia/
 ```
 
-Keep each saved `.html` file beside its matching `_files` folder. For example:
+Existing pages are reused. If Node.js 18 or later is unavailable, the installer
+downloads a temporary official macOS Node.js archive, verifies its SHA-256
+checksum, uses it for the content download, then removes it. Node.js is not used
+by the screensaver.
 
-```text
-Wikipedia/
-├── Apollo 11 - Wikipedia.html
-├── Apollo 11 - Wikipedia_files/
-├── Linux - Wikipedia.html
-└── Linux - Wikipedia_files/
-```
+The installer needs internet for the initial Wikipedia and, when needed, Node.js
+downloads. The installed screensaver runs offline.
 
-The build checks each page for a Wikipedia article URL and requires its asset
-folder. It copies valid pages and assets into the screen saver. Saved pages stay
-on the Mac; they are not copied into the source tree by this guide.
+## Command Line Tools
 
-## 2. Install Command Line Tools
+Swift and the macOS SDK are required to compile the native screensaver. If they
+are missing, the script opens Apple's Command Line Tools installer and waits
+for approval. It continues after installation completes. Xcode is not required.
 
-Run this once if Command Line Tools are not installed:
-
-```sh
-xcode-select --install
-```
-
-Complete the macOS installer. Confirm the tools are available:
-
-```sh
-xcode-select -p
-swift --version
-xcrun --sdk macosx --show-sdk-path
-```
-
-## 3. Build and install
-
-From the project folder, run:
-
-```sh
-./scripts/build.sh
-./scripts/install.sh
-```
-
-The build creates `dist/Web Crawler.saver`. The installer validates it and
-places it at:
+The installer places the validated bundle at:
 
 ```text
 ~/Library/Screen Savers/Web Crawler.saver
@@ -64,9 +54,9 @@ places it at:
 No administrator password or `sudo` is needed. The default build uses an
 ad-hoc signature for local use. It does not disable Gatekeeper or SIP. A signed
 Apple Development identity is required to build the optional macOS 26
-screensaver extension; the standalone `.saver` is still built without it.
+screensaver extension; the standalone `.saver` still builds without it.
 
-## 4. Select it
+## Select it
 
 Open **System Settings → Screen Saver** and select **Web Crawler**. On macOS 26,
 look under **Wallpaper → Screen Saver → Custom**. macOS controls activation,
@@ -78,10 +68,9 @@ default maximum is 1, which blocks egg laying at the population cap.
 
 ## Update or remove
 
-After changing source code or the saved page library, rebuild and reinstall:
+After changing source code or saved pages, rerun:
 
 ```sh
-./scripts/build.sh
 ./scripts/install.sh
 ```
 
@@ -93,8 +82,7 @@ Remove only this project's verified installation with:
 
 ## Troubleshooting
 
-- **Build says the library is missing:** confirm the `Wikipedia` folder exists
-  at the path above.
+- **Download fails:** check internet access, then rerun `./scripts/install.sh`.
 - **Build skips pages:** confirm each saved HTML has a Wikipedia article URL
   and a matching `_files` directory.
 - **New pages do not appear:** rebuild and reinstall; the build bundles a copy

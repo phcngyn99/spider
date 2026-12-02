@@ -20,6 +20,10 @@ The build requires a local Wikipedia library as described in
 [INSTALLATION.md](INSTALLATION.md). It copies that library into the output
 bundle. Use `./scripts/install.sh` to install the validated bundle.
 
+For a prebuilt ZIP, its contents, Drive instructions and release blockers, see
+[DISTRIBUTION.md](DISTRIBUTION.md). The bundle includes the local library used
+at build time, so review that content before sharing the artifact.
+
 ## Checks
 
 ```sh

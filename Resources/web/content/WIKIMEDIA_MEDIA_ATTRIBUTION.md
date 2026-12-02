@@ -2,6 +2,10 @@
 
 375 image URLs were inspected. 353 freely licensed Commons images are bundled. Unverified or restrictive items are omitted from the page snapshots.
 
+This manifest covers images bundled under `Resources/web/content/wiki-assets/`.
+It does not cover extra local Wikipedia saves copied into a build's
+`offline-library/` folder.
+
 | Commons file | Bundled path | License | Artist or credit | Source | License terms |
 |---|---|---|---|---|---|
 | A_Man_on_the_Moon,_AS11-40-5903_(cropped).jpg | caa856e3cbb5fe45a696.jpg | Public domain | Neil A. Armstrong | [File page](https://commons.wikimedia.org/wiki/A_Man_on_the_Moon%2C_AS11-40-5903_(cropped).jpg) | [License](https://commons.wikimedia.org/wiki/File%3AA_Man_on_the_Moon%2C_AS11-40-5903_(cropped).jpg) |

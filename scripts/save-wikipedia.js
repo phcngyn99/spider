@@ -14,7 +14,7 @@ const DEFAULT_TITLES = [
   'Semiconductor', 'Impressionism', 'Vincent van Gogh', 'The Starry Night'
 ];
 const titles = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_TITLES;
-const library = path.join(os.homedir(), 'Library/Application Support/Web Crawler/Wikipedia');
+const library = process.env.WEB_CRAWLER_WIKIPEDIA_DIR || path.join(os.homedir(), 'Library/Application Support/Web Crawler/Wikipedia');
 const UA = 'WebCrawlerSaver/1.0 (offline personal screensaver; contact: local)';
 const cookie = 'enwikimwclientpreferences=skin-theme-clientpref-night';
 

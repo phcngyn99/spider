@@ -7,19 +7,29 @@ network.
 
 ## Install
 
-Requirements: macOS 14 or later, Apple Command Line Tools, and complete saved
-Wikipedia pages with their companion `_files` folders. On the Mac, place page
-saves in `~/Library/Application Support/Web Crawler/Wikipedia/`.
+Requirements: macOS 14 or later, and internet access if pages need downloading.
+The installer checks for build tools; if missing, it opens Apple's installer,
+waits for approval, and resumes when ready. It downloads offline Wikipedia
+pages and assets when no library exists. Pages stay in
+`~/Library/Application Support/Web Crawler/Wikipedia/`.
 
 ```sh
-xcode-select --install
-./scripts/build.sh
 ./scripts/install.sh
 ```
+
+If Command Line Tools are missing, the script opens Apple's installer and waits
+for you to approve it. It continues when the tools are ready. Node.js is used
+only for the first content download; the script uses an existing supported
+version or downloads a temporary official build and verifies its SHA-256
+checksum. The screensaver needs no Node.js and no network after installation.
 
 Open **System Settings → Screen Saver** and select **Web Crawler**. On macOS 26,
 look under **Wallpaper → Screen Saver → Custom**. Full setup and troubleshooting
 are in [docs/INSTALLATION.md](docs/INSTALLATION.md).
+
+For a prebuilt Drive archive and public-release requirements, see
+[docs/DISTRIBUTION.md](docs/DISTRIBUTION.md). The current ad hoc-signed archive
+is for trusted local testing, not a smooth public release.
 
 Remove the user-level installation with:
 
@@ -37,10 +47,11 @@ changing settings.
 
 ## Build and preview
 
-The build uses Swift from Command Line Tools; it does not use Xcode. The output
-is `dist/Web Crawler.saver`. Open `Resources/web/index.html` in a browser for
-the development preview. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for
-tests and deterministic preview options.
+The installer builds with Swift from Command Line Tools; it does not use Xcode.
+The output is `dist/Web Crawler.saver`. Open `Resources/web/index.html` in a
+browser for the development preview. See
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for tests and deterministic preview
+options.
 
 ## Content and licenses
 

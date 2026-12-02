@@ -32,7 +32,7 @@ if [[ -f Resources/thumbnail.tiff ]]; then cp Resources/thumbnail.tiff "$new_sav
 
 copy_offline_library() {
     local web_root="$1"
-    local source="$HOME/Library/Application Support/Web Crawler/Wikipedia"
+    local source="${WEB_CRAWLER_WIKIPEDIA_DIR:-$HOME/Library/Application Support/Web Crawler/Wikipedia}"
     local target="$web_root/offline-library"
     [[ -d "$source" ]] || { printf 'Full offline Wikipedia library is required: %s\n' "$source" >&2; exit 1; }
     mkdir -p "$target"

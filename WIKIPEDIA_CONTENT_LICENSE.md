@@ -2,6 +2,12 @@
 
 The source tree contains full parsed snapshots for 14 English Wikipedia pages. During build, the user's saved library at `~/Library/Application Support/Web Crawler/Wikipedia` is copied into the screensaver bundle when present. That snapshot preserves each page's saved HTML, stylesheets, fonts, tables, captions and local media. New saved pages require a rebuild and reinstall to enter the bundle. The screensaver makes no network requests.
 
+The table below and `Resources/web/content/WIKIMEDIA_MEDIA_ATTRIBUTION.md` cover
+only those 14 source-tree snapshots and their licensed Commons images. They do
+not inventory additional pages copied from the user's local library. The
+current Drive package contains 29 local pages; its extra media lacks a complete
+per-file attribution manifest here and must be reviewed before redistribution.
+
 Article text is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Changes to these snapshots are offered under the same terms. Article URLs, revision IDs and capture dates follow.
 
 | Article | Revision | Captured | Source |

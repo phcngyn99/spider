@@ -5,6 +5,8 @@ probe="$(mktemp -d "${TMPDIR:-/tmp}/web-crawler-test.XXXXXX")"
 trap '/bin/rm -rf -- "$probe"' EXIT
 for file in Resources/web/*.js Resources/web/engine/*.js Resources/web/content/*.js; do node --check "$file"; done
 for file in scripts/*.sh; do bash -n "$file"; done
+./tests/install-bootstrap.sh
+./tests/prerequisites.sh
 node --check scripts/package-wikipedia.js
 node tests/wiki-pages.cjs
 plutil -lint Resources/Info.plist WebCrawler.xcodeproj/project.pbxproj
