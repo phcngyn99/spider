@@ -2,6 +2,8 @@
 
 | Requirement | Evidence | Status |
 | --- | --- | --- |
+| Drive archive integrity | `dist/Web Crawler - Drive Package.zip`; `unzip -t`, extracted bundle validation, 29 saved pages and 4,935 local assets matched | Pass |
+| Public distribution readiness | Current `.saver` is ad hoc signed and not notarized; extra local pages lack full media attribution manifest; project license grants no distribution rights | Not ready; tracked in `DISTRIBUTION.md` |
 | Authentic Wikipedia rendering | Original Chrome "Webpage, Complete" HTML + `_files` served through `wikiorbit:` scheme handler; Vector 2022 official night CSS (`theme=night`) bundled and injected; Chrome-verified identical to live dark Wikipedia; **on-host WKWebView verified** (`dist/hostapp-snapshot.png`, `dist/player-probe-snapshot.png`: logo, header, search, tabs, sidebar, typography, infobox, tables, citations, footer, images) | Pass |
 | Browser-grade renderer | WKWebView (full CSS/SVG/layout engine) with frames driven by the screensaver animation timer; rAF path retained for browser preview | Pass |
 | Official dark mode forced | Overlay forces `skin-theme-clientpref-night`; injected `vector-night.css` flips Codex variables; WKWebView snapshot body #202122 verified | Pass |

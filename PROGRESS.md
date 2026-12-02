@@ -1,6 +1,17 @@
 # Web Crawler progress
 
-Updated: 2026-12-01
+Updated: 2026-12-02
+
+## Drive package (2026-12-02)
+
+- Created `dist/Web Crawler - Drive Package.zip` (129 MB) with the 276 MB saver,
+  install instructions, project license, Wikipedia license notes and notices.
+- `unzip -t` passed. Extracted bundle validation passed. Offline library match:
+  29 HTML pages, 4,935 asset files, bytes and counts match the source library.
+- Not ready as a public software release: ad hoc signature, no notarization,
+  incomplete attribution manifest for the extra local pages, and all-rights-
+  reserved project code. See `docs/DISTRIBUTION.md`.
+- Installer could not write to the user Screen Savers folder in this sandbox.
 
 ## Egg visibility diagnosis (2026-12-01)
 
